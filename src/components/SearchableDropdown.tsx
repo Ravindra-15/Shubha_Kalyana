@@ -8,6 +8,7 @@ import {
   FlatList,
   StyleSheet,
 } from 'react-native';
+import { matchesSearch } from '../utils/searchMatch';
 
 type Option = { label: string; value: string };
 
@@ -38,7 +39,7 @@ export default function SearchableDropdown({
     options.find((o) => o.value === value)?.label || value || '';
 
   const filtered = search
-    ? options.filter((o) => o.label.toLowerCase().includes(search.toLowerCase()))
+    ? options.filter((o) => matchesSearch(o.label, search))
     : options;
 
   const handlePick = (val: string, label: string) => {

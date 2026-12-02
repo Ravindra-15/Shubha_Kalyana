@@ -30,6 +30,7 @@ import {
   getReligionOptions,
 } from '../../api/caste';
 import { INDIAN_STATE_OPTIONS } from '../../constants/indianStates';
+import { matchesSearch } from '../../utils/searchMatch';
 import { getDistrictOptionsForStates } from '../../constants/districtsByState';
 import { resolveImageUrl } from '../../utils/imageUrl';
 import BackArrowIcon from '../../components/BackArrowIcon';
@@ -2285,7 +2286,7 @@ function MultiSelectField({
     .map((value) => options.find((option) => option.value === value)?.label || value)
     .filter(Boolean);
   const filteredOptions = search
-    ? options.filter((option) => option.label.toLowerCase().includes(search.toLowerCase()))
+    ? options.filter((option) => matchesSearch(option.label, search))
     : options;
 
   const toggleValue = (value: string) => {
