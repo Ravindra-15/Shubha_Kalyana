@@ -32,7 +32,7 @@ const getMaritalOptions = (gender?: string) => [
   { label: 'Awaiting Divorce', value: 'AWAITING_DIVORCE' },
 ];
 // const RELIGIONS = ['Hindu', 'Muslim', 'Christian', 'Sikh', 'Jain', 'Buddhist', 'Parsi', 'Other'];
-const EDUCATION = ['B.Tech', 'B.E', 'B.Sc', 'B.Com', 'B.A', 'BBA', 'BCA', 'MBBS', 'M.Tech', 'M.Sc', 'MBA', 'MCA', 'PhD', 'Diploma', 'Other'];
+const EDUCATION = ['B.Tech', 'B.E', 'B.Sc', 'B.Com', 'B.A', 'BBA', 'BCA', 'MBBS', 'M.Tech', 'M.Sc', 'MBA', 'MCA', 'MSW', 'PhD', 'Diploma', 'Other'];
 const RESIDENT = [
   { label: 'Indian', value: 'Indian' },
   { label: 'NRI', value: 'NRI' },

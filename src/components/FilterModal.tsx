@@ -55,7 +55,7 @@ const getMaritalStatusOptions = (gender?: string) =>
         }
       : option,
   );
-const EDUCATION = ['B.Tech', 'B.E', 'B.Sc', 'B.Com', 'B.A', 'BBA', 'BCA', 'MBBS', 'M.Tech', 'M.Sc', 'MBA', 'MCA', 'PhD', 'Diploma'];
+const EDUCATION = ['B.Tech', 'B.E', 'B.Sc', 'B.Com', 'B.A', 'BBA', 'BCA', 'MBBS', 'M.Tech', 'M.Sc', 'MBA', 'MCA', 'MSW', 'PhD', 'Diploma'];
 // Kept in sync with the profession options shown during onboarding
 // (matrimony-user/src/onboarding/onboardingOptions.js -> professionOptions).
 const PROFESSION = [

@@ -229,6 +229,8 @@ const EDUCATION_OPTIONS: Option[] = [
   'MBA',
   'M.Com',
   'MA',
+  'M.Sc',
+  'MSW',
   'MBBS',
   'BDS',
   'PhD',

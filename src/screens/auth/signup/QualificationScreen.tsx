@@ -19,7 +19,7 @@ import { useTranslation } from 'react-i18next';
 import SplitTitle from '../../../components/SplitTitle';
 const QUALIFICATIONS = [
   'B.Tech', 'B.E', 'B.Sc', 'B.Com', 'B.A', 'BBA', 'BCA', 'B.Pharm', 'LLB', 'MBBS',
-  'M.Tech', 'M.E', 'M.Sc', 'M.Com', 'M.A', 'MBA', 'MCA', 'M.Pharm', 'LLM',
+  'M.Tech', 'M.E', 'M.Sc', 'M.Com', 'M.A', 'MBA', 'MCA', 'MSW', 'M.Pharm', 'LLM',
   'PhD', 'Diploma', 'ITI', '12th', '10th', 'Other',
 ];
 
