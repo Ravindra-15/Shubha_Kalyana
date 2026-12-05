@@ -36,6 +36,7 @@ export type PaymentOrderResult = {
   order?: PaymentOrder;
   keyId?: string;
   gateway?: string;
+  prefill?: { name?: string; email?: string; contact?: string };
 };
 
 const roundMoney = (value: number | string | undefined | null) =>

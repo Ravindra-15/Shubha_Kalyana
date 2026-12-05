@@ -85,10 +85,12 @@ export async function openRazorpayOrder(
       description: order.taxRate
         ? `${description} incl. ${order.taxRate}% GST`
         : description,
+      // Payer's name/email/phone (server sends them with the order), so the
+      // Razorpay dashboard shows the real customer instead of a placeholder.
       prefill: {
-        name: userInfo?.name || '',
-        email: userInfo?.email || '',
-        contact: userInfo?.contact || '',
+        name: userInfo?.name || orderResult?.prefill?.name || '',
+        email: userInfo?.email || orderResult?.prefill?.email || '',
+        contact: userInfo?.contact || orderResult?.prefill?.contact || '',
       },
       theme: { color: '#D20236' },
     };
