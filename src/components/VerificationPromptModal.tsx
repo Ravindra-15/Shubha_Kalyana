@@ -125,16 +125,27 @@ export default function VerificationPromptModal({
               <Text style={styles.primaryText}>{photoVerified ? 'Photo Verified' : 'Verify Photo'}</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity
-              style={[styles.secondaryBtn, aadhaarVerified && styles.secondaryDisabledBtn]}
-              onPress={onVerifyAadhaar}
-              disabled={aadhaarVerified}
-            >
-              <Fingerprint color={aadhaarVerified ? '#aaa' : '#333'} size={17} />
-              <Text style={[styles.secondaryText, aadhaarVerified && styles.secondaryDisabledText]}>
-                {aadhaarVerified ? 'Aadhaar Verified' : 'Verify Aadhaar'}
-              </Text>
-            </TouchableOpacity>
+            {photoVerified && !aadhaarVerified ? (
+              // Photo done -> Aadhaar is the next step, so it becomes the highlighted main button.
+              <TouchableOpacity
+                style={[styles.primaryBtn, styles.nextStepBtn]}
+                onPress={onVerifyAadhaar}
+              >
+                <Fingerprint color="#fff" size={17} />
+                <Text style={styles.primaryText}>Verify Aadhaar</Text>
+              </TouchableOpacity>
+            ) : (
+              <TouchableOpacity
+                style={[styles.secondaryBtn, aadhaarVerified && styles.secondaryDisabledBtn]}
+                onPress={onVerifyAadhaar}
+                disabled={aadhaarVerified}
+              >
+                <Fingerprint color={aadhaarVerified ? '#aaa' : '#333'} size={17} />
+                <Text style={[styles.secondaryText, aadhaarVerified && styles.secondaryDisabledText]}>
+                  {aadhaarVerified ? 'Aadhaar Verified' : 'Verify Aadhaar'}
+                </Text>
+              </TouchableOpacity>
+            )}
 
             {!(photoVerified && aadhaarVerified) ? (
               <TouchableOpacity
@@ -273,6 +284,15 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   disabledBtn: { backgroundColor: '#d7d7d7' },
+  nextStepBtn: {
+    borderWidth: 3,
+    borderColor: '#FFE1E8',
+    shadowColor: '#D20236',
+    shadowOpacity: 0.25,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 4,
+  },
   primaryText: { color: '#fff', fontSize: 15, fontFamily: 'Outfit-ExtraBold' },
   secondaryBtn: {
     minHeight: 48,
